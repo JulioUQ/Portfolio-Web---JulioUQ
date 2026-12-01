@@ -104,7 +104,7 @@ const es: SiteContent = {
             text: 'Universidad de Alicante: seguimiento de praderas de <i>Posidonia oceanica</i> y procesado de muestras de zooplancton.',
           },
           {
-            period: '2020–2021',
+            period: 'sep. 2020 – may. 2021',
             text: 'Greenland Institute of Natural Resources: datos de campañas y muestreos biológicos para estudiar los límites de las áreas de gestión pesquera.',
           },
         ],
@@ -113,8 +113,8 @@ const es: SiteContent = {
         title: 'Trabajo de campo',
         items: [
           {
-            period: '2021',
-            text: 'Observador pesquero en la campaña de atún rojo del Mediterráneo: control, medición de artes y muestreo de especies.',
+            period: 'may.–nov. 2021',
+            text: 'Observador pesquero en la campaña de atún rojo y en pruebas de redes de arrastre del Mediterráneo: control, medición de artes y muestreo de especies.',
           },
         ],
       },
@@ -122,12 +122,12 @@ const es: SiteContent = {
         title: 'Ingeniería y ciencia de datos',
         items: [
           {
-            period: 'ene.–may. 2022',
-            text: 'Universidad de Tesalónica, proyecto EcoScope: control de calidad de bases de datos de campañas oceanográficas y comerciales del ICES.',
+            period: 'nov. 2021 – abr. 2022',
+            text: 'Universidad Aristóteles de Tesalónica, proyecto EcoScope: control de calidad de bases de datos de campañas oceanográficas y comerciales del ICES.',
           },
           {
-            period: '2022–hoy',
-            text: 'Tragsatec, con datos del Sistema de Información Pesquera Español (SIPE): procesos ETL, análisis, informes técnicos y mapas con Python, R, SQL y QGIS.',
+            period: 'nov. 2022 – hoy',
+            text: 'Tragsatec, con datos del Sistema de Información Pesquera Español (SIPE), responsable técnico del equipo desde 2023: procesos ETL, análisis, informes técnicos y mapas con Python, R, SQL y QGIS.',
           },
         ],
       },
@@ -218,7 +218,7 @@ const en: SiteContent = {
             text: 'University of Alicante: monitoring <i>Posidonia oceanica</i> meadows and processing zooplankton samples.',
           },
           {
-            period: '2020–2021',
+            period: 'Sep 2020 – May 2021',
             text: 'Greenland Institute of Natural Resources: survey data and biological sampling to study the boundaries of fisheries management areas.',
           },
         ],
@@ -227,8 +227,8 @@ const en: SiteContent = {
         title: 'Fieldwork',
         items: [
           {
-            period: '2021',
-            text: 'Fisheries observer in the Mediterranean bluefin tuna campaign: inspection, fishing gear measurements and species sampling.',
+            period: 'May–Nov 2021',
+            text: 'Fisheries observer in the Mediterranean bluefin tuna campaign and trawl net trials: inspection, fishing gear measurements and species sampling.',
           },
         ],
       },
@@ -236,12 +236,12 @@ const en: SiteContent = {
         title: 'Data engineering and data science',
         items: [
           {
-            period: 'Jan–May 2022',
-            text: 'University of Thessaloniki, EcoScope project: quality control of databases from ICES oceanographic and commercial surveys.',
+            period: 'Nov 2021 – Apr 2022',
+            text: 'Aristotle University of Thessaloniki, EcoScope project: quality control of databases from ICES oceanographic and commercial surveys.',
           },
           {
-            period: '2022–now',
-            text: 'Tragsatec, working with data from the Spanish Fisheries Information System (SIPE): ETL processes, analysis, technical reports and maps with Python, R, SQL and QGIS.',
+            period: 'Nov 2022 – now',
+            text: 'Tragsatec, working with data from the Spanish Fisheries Information System (SIPE), technical lead of the team since 2023: ETL processes, analysis, technical reports and maps with Python, R, SQL and QGIS.',
           },
         ],
       },

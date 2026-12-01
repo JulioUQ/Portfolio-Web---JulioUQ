@@ -107,13 +107,13 @@ export const milestones: Milestone[] = [
     id: 'ginr',
     kind: 'research',
     start: '2020-09',
-    end: '2021-04',
+    end: '2021-05',
     precision: 'month',
     text: {
       es: {
         title: 'Investigación pesquera en el Atlántico Norte',
         place: 'Greenland Institute of Natural Resources',
-        period: 'sep. 2020 – abr. 2021',
+        period: 'sep. 2020 – may. 2021',
         points: [
           'Exploración y procesado de datos de campañas, información biológica y muestreos de tallas comerciales.',
           'Uso de índices biológicos para contrastar los límites de las áreas de gestión pesquera.',
@@ -126,7 +126,7 @@ export const milestones: Milestone[] = [
       en: {
         title: 'Fisheries research in the North Atlantic',
         place: 'Greenland Institute of Natural Resources',
-        period: 'Sep 2020 – Apr 2021',
+        period: 'Sep 2020 – May 2021',
         points: [
           'Exploring and processing survey data, biological information and commercial size sampling.',
           'Using biological indices to test the boundaries of fisheries management areas.',
@@ -141,14 +141,14 @@ export const milestones: Milestone[] = [
   {
     id: 'observer',
     kind: 'field',
-    start: '2021-01',
-    end: '2021-12',
+    start: '2021-05',
+    end: '2021-11',
     precision: 'month',
     text: {
       es: {
         title: 'Observador pesquero',
-        place: 'Campaña de atún rojo del Mediterráneo',
-        period: 'ene. – dic. 2021',
+        place: 'Atún rojo (IPD) y pruebas de redes de arrastre (Tragsatec), Mediterráneo',
+        period: 'may. – nov. 2021',
         points: [
           'Control e inspección a bordo durante la campaña.',
           'Medición técnica de artes de pesca e identificación y muestreo de especies comerciales y no comerciales.',
@@ -156,8 +156,8 @@ export const milestones: Milestone[] = [
       },
       en: {
         title: 'Fisheries observer',
-        place: 'Mediterranean bluefin tuna campaign',
-        period: 'Jan – Dec 2021',
+        place: 'Bluefin tuna (IPD) and trawl net trials (Tragsatec), Mediterranean',
+        period: 'May – Nov 2021',
         points: [
           'On-board inspection and monitoring during the campaign.',
           'Technical measurement of fishing gear and identification and sampling of commercial and non-commercial species.',
@@ -168,22 +168,22 @@ export const milestones: Milestone[] = [
   {
     id: 'ecoscope',
     kind: 'data',
-    start: '2022-01',
-    end: '2022-05',
+    start: '2021-11',
+    end: '2022-04',
     precision: 'month',
     text: {
       es: {
         title: 'Control de calidad de datos en el proyecto EcoScope',
-        place: 'Universidad de Tesalónica (Grecia)',
-        period: 'ene. – may. 2022',
+        place: 'Universidad Aristóteles de Tesalónica (Grecia)',
+        period: 'nov. 2021 – abr. 2022',
         points: [
           'Comprobaciones de calidad sobre bases de datos de campañas oceanográficas y comerciales del ICES.',
         ],
       },
       en: {
         title: 'Data quality control in the EcoScope project',
-        place: 'University of Thessaloniki (Greece)',
-        period: 'Jan – May 2022',
+        place: 'Aristotle University of Thessaloniki (Greece)',
+        period: 'Nov 2021 – Apr 2022',
         points: [
           'Quality checks on databases of ICES oceanographic and commercial surveys.',
         ],
@@ -193,29 +193,33 @@ export const milestones: Milestone[] = [
   {
     id: 'tragsatec',
     kind: 'data',
-    start: '2022-01',
+    start: '2022-11',
     end: null,
-    precision: 'year',
+    precision: 'month',
     text: {
       es: {
         title: 'Datos del Sistema de Información Pesquera Español (SIPE)',
         place: 'Tragsatec · Madrid',
-        period: '2022 – actualidad',
+        period: 'nov. 2022 – actualidad',
         points: [
+          'Desde septiembre de 2023, responsable técnico del equipo SIPE (seis personas).',
           'Extracción, transformación, análisis y visualización de datos de SIPE con Python, R, SQL y QGIS.',
           'Procesos ETL e informes técnicos para administraciones públicas, entidades de certificación de pesca sostenible e instituciones de investigación.',
-          'Participación en un proyecto de I+D para detectar posible pesca ilegal con modelos de aprendizaje profundo sobre trayectorias GPS y agrupación por composición de capturas.',
+          'Participación en un proyecto de I+D para detectar posible pesca ilegal con modelos de aprendizaje profundo sobre trayectorias GPS y agrupación por composición de capturas; el MVP está en proceso de integración en la Secretaría General de Pesca.',
+          'Generador de mapas interactivos que varios equipos usan a diario.',
           'Participación en iniciativas internacionales con países mediterráneos para normalizar formatos e intercambio de datos con la Unión Europea.',
         ],
       },
       en: {
         title: 'Data from the Spanish Fisheries Information System (SIPE)',
         place: 'Tragsatec · Madrid',
-        period: '2022 – present',
+        period: 'Nov 2022 – present',
         points: [
+          'Technical lead of the SIPE team (six people) since September 2023.',
           'Extracting, transforming, analysing and visualising SIPE data with Python, R, SQL and QGIS.',
           'ETL processes and technical reports for public administrations, sustainable fisheries certification bodies and research institutions.',
-          'Participation in an R&D project to detect possible illegal fishing with deep learning models on GPS tracks and clustering by catch composition.',
+          'Participation in an R&D project to detect possible illegal fishing with deep learning models on GPS tracks and clustering by catch composition; the MVP is being integrated into the General Secretariat of Fisheries.',
+          'Interactive map generator used daily by several teams.',
           'Participation in international initiatives with Mediterranean countries to standardise data formats and exchange with the European Union.',
         ],
       },
@@ -224,20 +228,20 @@ export const milestones: Milestone[] = [
   {
     id: 'atrium',
     kind: 'education',
-    start: '2023-01',
-    end: '2024-12',
-    precision: 'year',
+    start: '2022-09',
+    end: '2023-05',
+    precision: 'month',
     text: {
       es: {
         title: 'Máster en Análisis Big Data y Experto en Python',
         place: 'Grupo Atrium',
-        period: '2023–2024',
+        period: 'sep. 2022 – may. 2023',
         points: ['Programa especializado, no universitario, cursado mientras trabajaba con datos pesqueros.'],
       },
       en: {
         title: 'Master’s in Big Data Analysis and Python Expert',
         place: 'Grupo Atrium',
-        period: '2023–2024',
+        period: 'Sep 2022 – May 2023',
         points: ['Specialised, non-university programme taken while working with fisheries data.'],
       },
     },
@@ -340,7 +344,7 @@ const es: BackgroundPage = {
       id: 'investigacion',
       kicker: 'Investigación marina',
       title: 'Universidad de Alicante y Greenland Institute of Natural Resources',
-      period: '2018 – abr. 2021',
+      period: '2018 – may. 2021',
       paragraphs: [
         'En la Universidad de Alicante participé en el seguimiento de praderas de <i>Posidonia oceanica</i> y en el procesado de muestras de zooplancton.',
         'En el Greenland Institute of Natural Resources trabajé con datos de campañas científicas, información biológica y muestreos de tallas comerciales, con un objetivo concreto: comprobar si los límites de las áreas de gestión pesquera se corresponden con la biología de la especie.',
@@ -353,18 +357,18 @@ const es: BackgroundPage = {
     {
       id: 'observacion',
       kicker: 'Observación pesquera',
-      title: 'Campaña de atún rojo del Mediterráneo',
-      period: 'ene. – dic. 2021',
+      title: 'Atún rojo y pruebas de redes de arrastre en el Mediterráneo',
+      period: 'may. – nov. 2021',
       paragraphs: [
-        'Como observador pesquero hice tareas de control e inspección durante la campaña, medí artes de pesca e identifiqué y muestreé especies comerciales y no comerciales.',
+        'Como observador pesquero hice tareas de control e inspección en la campaña de atún rojo y en pruebas de selectividad de redes de arrastre, medí artes de pesca e identifiqué y muestreé especies comerciales y no comerciales.',
         'Esta etapa explica una parte de cómo trabajo con datos: saber en qué condiciones se toma un dato a bordo ayuda a interpretar sus huecos y sus errores.',
       ],
     },
     {
       id: 'ecoscope',
       kicker: 'Control de calidad',
-      title: 'Proyecto EcoScope · Universidad de Tesalónica',
-      period: 'ene. – may. 2022',
+      title: 'Proyecto EcoScope · Universidad Aristóteles de Tesalónica',
+      period: 'nov. 2021 – abr. 2022',
       paragraphs: [
         'Hice comprobaciones de calidad sobre bases de datos de campañas oceanográficas y comerciales del ICES dentro del proyecto EcoScope.',
       ],
@@ -373,9 +377,9 @@ const es: BackgroundPage = {
       id: 'sipe',
       kicker: 'Sistemas de datos',
       title: 'Tragsatec, con datos del Sistema de Información Pesquera Español (SIPE)',
-      period: '2022 – actualidad',
+      period: 'nov. 2022 – actualidad',
       paragraphs: [
-        'Trabajo en la extracción, transformación, análisis y visualización de datos de SIPE con Python, R, SQL y QGIS. Desarrollo procesos ETL e informes técnicos para administraciones públicas, entidades de certificación de pesca sostenible e instituciones de investigación.',
+        'Desde septiembre de 2023 soy responsable técnico del equipo SIPE, de seis personas. Trabajo en la extracción, transformación, análisis y visualización de datos de SIPE con Python, R, SQL y QGIS. Desarrollo procesos ETL e informes técnicos para administraciones públicas, entidades de certificación de pesca sostenible e instituciones de investigación.',
         'He participado en un proyecto de I+D para detectar posible pesca ilegal con modelos de aprendizaje profundo aplicados a trayectorias GPS de buques y técnicas de agrupación según la composición de las capturas, y en iniciativas internacionales con países mediterráneos para normalizar formatos e intercambio de datos con la Unión Europea.',
       ],
     },
@@ -390,6 +394,7 @@ const es: BackgroundPage = {
         {
           title: 'Máster Universitario en Ciencia de Datos',
           org: 'Universitat Oberta de Catalunya (UOC)',
+          period: '2025–2026',
           note: 'Proyectos académicos del máster en esta web:',
           related: [
             { label: 'Flota pesquera', route: 'fleet' },
@@ -410,7 +415,7 @@ const es: BackgroundPage = {
         {
           title: 'Máster en Análisis Big Data y Experto en Python',
           org: 'Grupo Atrium',
-          period: '2023–2024',
+          period: '2022–2023',
         },
       ],
     },
@@ -493,7 +498,7 @@ const en: BackgroundPage = {
       id: 'research',
       kicker: 'Marine research',
       title: 'University of Alicante and Greenland Institute of Natural Resources',
-      period: '2018 – Apr 2021',
+      period: '2018 – May 2021',
       paragraphs: [
         'At the University of Alicante I took part in monitoring <i>Posidonia oceanica</i> meadows and processing zooplankton samples.',
         'At the Greenland Institute of Natural Resources I worked with scientific survey data, biological information and commercial size sampling, with a specific goal: checking whether fisheries management boundaries match the biology of the species.',
@@ -506,18 +511,18 @@ const en: BackgroundPage = {
     {
       id: 'observation',
       kicker: 'Fisheries observation',
-      title: 'Mediterranean bluefin tuna campaign',
-      period: 'Jan – Dec 2021',
+      title: 'Bluefin tuna and trawl net trials in the Mediterranean',
+      period: 'May – Nov 2021',
       paragraphs: [
-        'As a fisheries observer I carried out inspection and monitoring during the campaign, measured fishing gear and identified and sampled commercial and non-commercial species.',
+        'As a fisheries observer I carried out inspection and monitoring in the bluefin tuna campaign and in trawl net selectivity trials, measured fishing gear and identified and sampled commercial and non-commercial species.',
         'This stage explains part of how I work with data: knowing the conditions in which a record is taken on board helps interpret its gaps and errors.',
       ],
     },
     {
       id: 'ecoscope',
       kicker: 'Quality control',
-      title: 'EcoScope project · University of Thessaloniki',
-      period: 'Jan – May 2022',
+      title: 'EcoScope project · Aristotle University of Thessaloniki',
+      period: 'Nov 2021 – Apr 2022',
       paragraphs: [
         'I carried out quality checks on databases from ICES oceanographic and commercial surveys within the EcoScope project.',
       ],
@@ -526,9 +531,9 @@ const en: BackgroundPage = {
       id: 'sipe',
       kicker: 'Data systems',
       title: 'Tragsatec, working with data from the Spanish Fisheries Information System (SIPE)',
-      period: '2022 – present',
+      period: 'Nov 2022 – present',
       paragraphs: [
-        'I work on extracting, transforming, analysing and visualising SIPE data with Python, R, SQL and QGIS. I develop ETL processes and technical reports for public administrations, sustainable fisheries certification bodies and research institutions.',
+        'Since September 2023 I have been technical lead of the six-person SIPE team. I work on extracting, transforming, analysing and visualising SIPE data with Python, R, SQL and QGIS. I develop ETL processes and technical reports for public administrations, sustainable fisheries certification bodies and research institutions.',
         'I have taken part in an R&D project to detect possible illegal fishing with deep learning models applied to vessel GPS tracks and clustering by catch composition, and in international initiatives with Mediterranean countries to standardise data formats and exchange with the European Union.',
       ],
     },
@@ -543,6 +548,7 @@ const en: BackgroundPage = {
         {
           title: 'MSc in Data Science',
           org: 'Universitat Oberta de Catalunya (UOC)',
+          period: '2025–2026',
           note: 'Academic projects from the master’s on this site:',
           related: [
             { label: 'Fishing fleet', route: 'fleet' },
@@ -555,7 +561,7 @@ const en: BackgroundPage = {
     },
     programs: {
       heading: 'Specialised programmes',
-      items: [{ title: 'Master’s in Big Data Analysis and Python Expert', org: 'Grupo Atrium', period: '2023–2024' }],
+      items: [{ title: 'Master’s in Big Data Analysis and Python Expert', org: 'Grupo Atrium', period: '2022–2023' }],
     },
     certifications: {
       heading: 'Selected certifications',
