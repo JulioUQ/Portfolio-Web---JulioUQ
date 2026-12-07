@@ -8,6 +8,8 @@ import imgSurvival from '../assets/proyectos/supervivencia-cancer.jpg';
 import imgFleetDashboard from '../assets/proyectos/dashboard-flota.jpg';
 import imgAws from '../assets/proyectos/pipeline-aws.jpg';
 import imgCourse from '../assets/proyectos/curso-estadistica.jpg';
+import imgMlCourse from '../assets/proyectos/curso-aprendizaje-automatico.jpg';
+import imgDlCourse from '../assets/proyectos/curso-deep-learning.jpg';
 
 /**
  * Catálogo de proyectos: una sola fuente para los filtros, las tarjetas, las ventanas
@@ -235,7 +237,7 @@ export const projects: Project[] = [
     links: { code: links.repoCourse, demo: links.siteCourse },
     text: {
       es: {
-        context: 'Divulgación · Curso en línea',
+        context: 'Ruta de ciencia de datos · 1/3',
         title: 'Curso de Estadística Básica',
         summary:
           'Libro web en español con seis módulos de teoría y prácticas en Python, una librería propia de funciones y un proyecto integrador.',
@@ -246,7 +248,7 @@ export const projects: Project[] = [
         imageAlt: 'Portada del curso publicado, con el índice de módulos.',
       },
       en: {
-        context: 'Outreach · Online course',
+        context: 'Data science path · 1/3',
         title: 'Basic Statistics course',
         summary:
           'A Spanish-language web book with six modules of theory and Python practice, its own function library and a capstone project.',
@@ -397,29 +399,32 @@ export const projects: Project[] = [
     id: 'ml-course',
     areas: ['ml', 'outreach'],
     art: 'clusters',
+    image: imgMlCourse,
     visual: { kind: 'art' },
-    tools: ['Python', 'scikit-learn', 'imbalanced-learn', 'UMAP', 'HDBSCAN', 'sentence-transformers'],
-    links: { code: links.repoMlCourse },
+    tools: ['Quarto', 'Python', 'scikit-learn', 'imbalanced-learn', 'UMAP', 'GitHub Actions'],
+    links: { code: links.repoMlCourse, demo: links.siteMlCourse },
     text: {
       es: {
         context: 'Ruta de ciencia de datos · 2/3',
         title: 'Aprendizaje automático con Python',
         summary:
-          'Proyectos con su teoría: accidentes de tráfico y clima, agrupamiento de miles de recetas, clasificadores supervisados y combinación de modelos.',
+          'Libro web en español con seis módulos de teoría y práctica, de la preparación de datos a los ensembles, un proyecto integrador, cuatro apéndices y una librería propia con tests.',
         problem:
-          'Continuar el curso de estadística con problemas reales de machine learning, desde la preparación de datos hasta los ensembles.',
-        role: 'Autor de los proyectos, desarrollados durante el Máster en Ciencia de Datos (UOC).',
-        visualCaption: 'Ilustración esquemática: grupos encontrados por un algoritmo de clustering.',
+          'Continuar el curso de estadística con un caso de accidentes de tráfico sintéticos, comparando procedimientos con reglas fijadas de antemano y evaluando siempre con datos que no intervinieron en ninguna decisión.',
+        role: 'Autor del curso, de su librería y de su publicación continua en GitHub Pages.',
+        visualCaption: 'Portada del curso publicado en GitHub Pages.',
+        imageAlt: 'Portada del curso publicado: menú de módulos y presentación del curso.',
       },
       en: {
         context: 'Data science path · 2/3',
         title: 'Machine learning with Python',
         summary:
-          'Projects with their theory: traffic accidents and weather, clustering thousands of recipes, supervised classifiers and model ensembles.',
+          'A Spanish-language web book with six modules of theory and practice, from data preparation to ensembles, a capstone project, four appendices and its own tested library.',
         problem:
-          'Following on from the statistics course with real machine learning problems, from data preparation to ensembles.',
-        role: 'Author of the projects, developed during the MSc in Data Science (UOC).',
-        visualCaption: 'Schematic illustration: groups found by a clustering algorithm.',
+          'Following on from the statistics course with a synthetic traffic accident case, comparing procedures under rules fixed in advance and always evaluating on data that took no part in any decision.',
+        role: 'Author of the course, of its library and of its continuous publication on GitHub Pages.',
+        visualCaption: 'Home page of the course published on GitHub Pages.',
+        imageAlt: 'Home page of the published course: module menu and course introduction.',
       },
     },
   },
@@ -427,29 +432,32 @@ export const projects: Project[] = [
     id: 'dl-course',
     areas: ['ml', 'outreach'],
     art: 'neural',
+    image: imgDlCourse,
     visual: { kind: 'art' },
-    tools: ['Python', 'TensorFlow', 'Keras', 'PyTorch', 'Hugging Face', 'Optuna'],
-    links: { code: links.repoDlCourse },
+    tools: ['Quarto', 'Python', 'PyTorch', 'scikit-learn', 'GitHub Actions'],
+    links: { code: links.repoDlCourse, demo: links.siteDlCourse },
     text: {
       es: {
         context: 'Ruta de ciencia de datos · 3/3',
-        title: 'Deep learning',
+        title: 'Deep Learning con Python',
         summary:
-          'Imágenes satelitales con CNN y transfer learning, series temporales con RNN, LSTM y GRU, generación de texto con transformers, y GAN y difusión.',
+          'Libro web en español con seis módulos con PyTorch, de la neurona a los modelos generativos (CNN, RNN, transformers, GAN y difusión), un proyecto integrador y un paquete propio con tests. Funciona en CPU.',
         problem:
-          'Cerrar la ruta con arquitecturas de complejidad creciente aplicadas al mismo tipo de problema para comparar su rendimiento.',
-        role: 'Autor de los proyectos, desarrollados durante el Máster en Ciencia de Datos (UOC).',
-        visualCaption: 'Ilustración esquemática: una red neuronal con capas ocultas.',
+          'Cerrar la ruta con una planta industrial sintética (sensores, imágenes de inspección y partes de mantenimiento) para comparar arquitecturas con reglas fijadas de antemano y evaluar con datos nuevos.',
+        role: 'Autor del curso, de su paquete dl_toolkit y de su publicación continua en GitHub Pages.',
+        visualCaption: 'Portada del curso publicado en GitHub Pages.',
+        imageAlt: 'Portada del curso publicado: menú de módulos y presentación del curso.',
       },
       en: {
         context: 'Data science path · 3/3',
-        title: 'Deep learning',
+        title: 'Deep Learning with Python',
         summary:
-          'Satellite images with CNNs and transfer learning, time series with RNNs, LSTMs and GRUs, text generation with transformers, and GANs and diffusion.',
+          'A Spanish-language web book with six PyTorch modules, from the neuron to generative models (CNNs, RNNs, transformers, GANs and diffusion), a capstone project and its own tested package. Runs on CPU.',
         problem:
-          'Closing the path with architectures of growing complexity applied to the same kind of problem to compare their performance.',
-        role: 'Author of the projects, developed during the MSc in Data Science (UOC).',
-        visualCaption: 'Schematic illustration: a neural network with hidden layers.',
+          'Closing the path with a synthetic industrial plant (sensors, inspection images and maintenance reports) to compare architectures under rules fixed in advance and evaluate on new data.',
+        role: 'Author of the course, of its dl_toolkit package and of its continuous publication on GitHub Pages.',
+        visualCaption: 'Home page of the course published on GitHub Pages.',
+        imageAlt: 'Home page of the published course: module menu and course introduction.',
       },
     },
   },

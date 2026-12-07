@@ -304,6 +304,8 @@ export interface BackgroundPage {
     intro: string;
     degrees: { heading: string; items: EducationItem[] };
     programs: { heading: string; items: EducationItem[] };
+    /** Cursos escritos y publicados por Julio, enlazados entre sí. */
+    path: { heading: string; intro: string; items: EducationItem[] };
     certifications: { heading: string; intro: string; items: EducationItem[] };
     languages: { heading: string; items: LanguageItem[] };
   };
@@ -416,6 +418,36 @@ const es: BackgroundPage = {
           title: 'Máster en Análisis Big Data y Experto en Python',
           org: 'Grupo Atrium',
           period: '2022–2023',
+        },
+      ],
+    },
+    path: {
+      heading: 'Ruta de ciencia de datos (cursos propios)',
+      intro: 'Tres libros web en español que he escrito y publicado, enlazados entre sí: cada uno continúa donde termina el anterior.',
+      items: [
+        {
+          title: '1 · Estadística básica con Python',
+          org: 'Autor · Quarto y GitHub Pages',
+          related: [
+            { label: 'Abrir el curso', href: links.siteCourse },
+            { label: 'Caso de estudio', route: 'course' },
+          ],
+        },
+        {
+          title: '2 · Aprendizaje automático con Python',
+          org: 'Autor · Quarto y GitHub Pages',
+          related: [
+            { label: 'Abrir el curso', href: links.siteMlCourse },
+            { label: 'Código', href: links.repoMlCourse },
+          ],
+        },
+        {
+          title: '3 · Deep Learning con Python',
+          org: 'Autor · Quarto, PyTorch y GitHub Pages',
+          related: [
+            { label: 'Abrir el curso', href: links.siteDlCourse },
+            { label: 'Código', href: links.repoDlCourse },
+          ],
         },
       ],
     },
@@ -562,6 +594,36 @@ const en: BackgroundPage = {
     programs: {
       heading: 'Specialised programmes',
       items: [{ title: 'Master’s in Big Data Analysis and Python Expert', org: 'Grupo Atrium', period: '2022–2023' }],
+    },
+    path: {
+      heading: 'Data science path (my own courses)',
+      intro: 'Three Spanish-language web books that I wrote and published, linked to each other: each one picks up where the previous one ends.',
+      items: [
+        {
+          title: '1 · Basic statistics with Python',
+          org: 'Author · Quarto and GitHub Pages',
+          related: [
+            { label: 'Open the course', href: links.siteCourse },
+            { label: 'Case study', route: 'course' },
+          ],
+        },
+        {
+          title: '2 · Machine learning with Python',
+          org: 'Author · Quarto and GitHub Pages',
+          related: [
+            { label: 'Open the course', href: links.siteMlCourse },
+            { label: 'Code', href: links.repoMlCourse },
+          ],
+        },
+        {
+          title: '3 · Deep learning with Python',
+          org: 'Author · Quarto, PyTorch and GitHub Pages',
+          related: [
+            { label: 'Open the course', href: links.siteDlCourse },
+            { label: 'Code', href: links.repoDlCourse },
+          ],
+        },
+      ],
     },
     certifications: {
       heading: 'Selected certifications',
