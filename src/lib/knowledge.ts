@@ -172,7 +172,7 @@ export function buildKnowledge(lang: Lang): Chunk[] {
     });
   }
   const e = b.education;
-  for (const g of [e.degrees, e.programs, e.certifications]) {
+  for (const g of [e.degrees, e.programs, e.path, e.certifications]) {
     out.push({
       id: `bg-edu-${g.heading}`,
       title: `${e.heading} · ${g.heading}`,

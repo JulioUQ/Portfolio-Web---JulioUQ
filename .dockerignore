@@ -1,0 +1,15 @@
+# Solo hace falta el código de la web (para generar dist/knowledge) y la API.
+.git
+.github
+.claude
+.astro
+node_modules
+api/node_modules
+dist
+auditoria-github
+capturas
+.env
+api/.env
+**/.env
+**/.env.local
+**/*.log

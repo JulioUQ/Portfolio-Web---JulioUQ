@@ -1,6 +1,6 @@
 /**
  * API del chat del portfolio.
- *   GET  /api/health → { status: 'ok' | 'unconfigured', provider, model?, modelCheck? }
+ *   GET  /api/health → { status: 'ok' | 'unconfigured', provider, model?, modelCheck?, reason?, detail? }
  *   POST /api/chat   → { answer, sources: [{ title, url }], insufficient }
  *
  * Privacidad: no se guardan conversaciones ni se registran preguntas o respuestas; el registro
@@ -18,7 +18,38 @@ const indexes = loadIndexes(cfg.knowledgeDir);
 const limiter = new RateLimiter(cfg.ratePerMinute, cfg.ratePerDay);
 // Con el proveedor real, el chat solo se da por disponible si el modelo responde para esta cuenta.
 let modelCheck: ModelCheck | null = null;
+let modelCheckedAt = 0;
 const ready = () => cfg.configured && (cfg.provider !== 'anthropic' || modelCheck?.ok === true);
+
+/** Motivo legible de que el chat no esté disponible. Nunca incluye la clave ni el texto del error del proveedor. */
+const MODEL_REASONS = {
+  auth_error: 'Anthropic ha rechazado la credencial configurada (clave no válida, revocada o sin permisos).',
+  model_not_found: 'El modelo configurado en CHAT_MODEL no existe o no está disponible para esta cuenta.',
+  unreachable: 'No se ha podido conectar con la API de Anthropic; se volverá a comprobar.',
+  error: 'La comprobación del modelo ha fallado; se volverá a comprobar.',
+} as const;
+
+function unconfiguredReason(): { reason: string; detail: string } | null {
+  if (ready()) return null;
+  if (cfg.provider === 'none') return { reason: 'no_provider', detail: 'CHAT_PROVIDER no está definido en el servidor.' };
+  if (!cfg.configured) return { reason: 'missing_credential', detail: 'Falta ANTHROPIC_API_KEY en el servidor.' };
+  if (!modelCheck) return { reason: 'checking', detail: 'Comprobando el modelo.' };
+  if (!modelCheck.ok) return { reason: modelCheck.reason, detail: MODEL_REASONS[modelCheck.reason] };
+  return null;
+}
+
+/** Comprueba el modelo al arrancar y, si falló, como mucho una vez por minuto desde /api/health (fallos transitorios). */
+async function refreshModelCheck(force = false): Promise<void> {
+  if (cfg.provider !== 'anthropic' || !cfg.configured || modelCheck?.ok) return;
+  if (!force && Date.now() - modelCheckedAt < 60_000) return;
+  modelCheckedAt = Date.now();
+  modelCheck = await checkModel(cfg);
+  console.log(
+    modelCheck.ok
+      ? `[chat] modelo disponible para esta cuenta: ${modelCheck.model} (${modelCheck.displayName})`
+      : `[chat] el modelo ${cfg.model} no está disponible (${modelCheck.reason}). El chat queda como no configurado.`,
+  );
+}
 
 const MESSAGES = {
   es: {
@@ -111,6 +142,9 @@ function parseChat(body: unknown): { lang: Lang; turns: ChatTurn[] } {
 }
 
 async function handleChat(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  // CORS solo frena al navegador; además se rechaza aquí cualquier web ajena para que no gaste el modelo.
+  const origin = req.headers.origin;
+  if (origin && !cfg.allowedOrigins.includes(origin)) throw new HttpError(403, 'origin_not_allowed');
   if (!ready()) throw new HttpError(503, 'unconfigured');
   const verdict = limiter.take(clientIp(req));
   if (!verdict.ok) {
@@ -156,11 +190,13 @@ const server = createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
       res.writeHead(204).end();
     } else if (req.method === 'GET' && url.pathname === '/api/health') {
+      await refreshModelCheck();
       send(res, 200, {
         status: ready() ? 'ok' : 'unconfigured',
         provider: cfg.provider,
         ...(cfg.configured ? { model: cfg.provider === 'test' ? 'test' : cfg.model } : {}),
         ...(modelCheck ? { modelCheck } : {}),
+        ...(unconfiguredReason() ?? {}),
         chunks: { es: indexes.es.size, en: indexes.en.size },
       });
     } else if (req.method === 'POST' && url.pathname === '/api/chat') {
@@ -181,14 +217,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-if (cfg.provider === 'anthropic' && cfg.configured) {
-  modelCheck = await checkModel(cfg);
-  console.log(
-    modelCheck.ok
-      ? `[chat] modelo disponible para esta cuenta: ${modelCheck.model} (${modelCheck.displayName})`
-      : `[chat] el modelo ${cfg.model} no está disponible: ${modelCheck.reason}. El chat queda como no configurado.`,
-  );
-}
+await refreshModelCheck(true);
 
 server.listen(cfg.port, cfg.host, () => {
   console.log(
