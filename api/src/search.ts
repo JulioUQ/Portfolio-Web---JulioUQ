@@ -76,6 +76,22 @@ function trim(s: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 }
 
+/** Formación: cada línea termina en «(centro, años): proyectos relacionados». Los enlaces no describen el título. */
+const EDUCATION_RELATED = /\):\s[^\n]*/g;
+
+/**
+ * Pregunta sobre un proyecto como conjunto («¿De qué fue su TFM?»): si todo lo que coincide está en la
+ * línea de contexto (tipo de trabajo), la respuesta es el resumen del proyecto, no otra frase suelta.
+ */
+function projectSummary(index: Index, text: string, current: string[]): string | null {
+  const [header = '', summary = ''] = text.split('\n');
+  const headerWords = new Set(normalize(header));
+  const words = new Set(normalize(text));
+  const has = (set: Set<string>, t: string) => set.has(t) || index.expand(t).some((v) => set.has(v));
+  const matched = current.filter((t) => has(words, t));
+  return matched.length && matched.every((t) => has(headerWords, t)) && summary.length > 35 ? trim(summary) : null;
+}
+
 /** Elige la frase (o las dos) del fragmento que mejor responden a la pregunta. */
 function snippet(index: Index, text: string, current: string[], previous: string[]): string {
   const all = sentences(text);
@@ -131,7 +147,10 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
     .map((h) => {
       const isProject = h.chunk.id.startsWith('project-');
       // Las listas de trabajo relacionado citan otros artículos: pesan menos que el contenido del caso.
-      const factor = (/-related$/.test(h.chunk.id) ? 0.5 : 1) * (/-lead$/.test(h.chunk.id) ? 1.3 : 1) * (wantsProjects && isProject ? 1.5 : 1);
+      // Lo mismo en Formación: una coincidencia que solo está en un enlace a proyecto no pesa como el proyecto.
+      const onlyInLinks = h.chunk.id.startsWith('bg-edu-') && !normalize(h.chunk.text.replace(EDUCATION_RELATED, ')')).includes(rarest);
+      const factor =
+        (/-related$/.test(h.chunk.id) || onlyInLinks ? 0.5 : 1) * (/-lead$/.test(h.chunk.id) ? 1.3 : 1) * (wantsProjects && isProject ? 1.5 : 1);
       return {
         ...h,
         isProject,
@@ -152,7 +171,8 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
   const seenSnippets = new Set<string>();
   const parts: string[] = [];
   for (const h of chosen) {
-    const s = snippet(index, h.chunk.text, current, previous);
+    const text = h.chunk.id.startsWith('bg-edu-') ? h.chunk.text.replace(EDUCATION_RELATED, ')') : h.chunk.text;
+    const s = (h.isProject && projectSummary(index, text, current)) || snippet(index, text, current, previous);
     if (seenSnippets.has(s)) continue;
     seenSnippets.add(s);
     parts.push(h.isProject ? `• ${h.chunk.title}: ${s}` : `• ${s}`);

@@ -49,6 +49,10 @@ for (const [lang, q] of [
     assert.equal(r.insufficient, false);
     assert.ok(r.sources.some((s) => SURVIVAL.test(s.url)), JSON.stringify(r.sources));
     assert.match(r.answer, /supervivencia|survival/i);
+    // Primero el repositorio del TFM, con la descripción del proyecto y sin los enlaces de Formación a otros proyectos.
+    assert.match(r.sources[0].url, SURVIVAL);
+    assert.match(r.answer, /Kaplan-Meier, Cox-LASSO/);
+    assert.doesNotMatch(r.answer, /Fishing fleet|Flota pesquera|web scraping/i);
   });
 }
 
