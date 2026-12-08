@@ -56,6 +56,27 @@ for (const [lang, q] of [
   });
 }
 
+// «estudió» y «cursó» son preguntas por la formación, no el sustantivo «estudio» ni «curso».
+for (const [lang, q] of [
+  ['es', '¿Dónde estudió el máster de ciencia de datos?'],
+  ['es', '¿Dónde cursó el máster de ciencia de datos?'],
+  ['en', 'Where did he study the data science master’s?'],
+  ['en', 'Where did he study his MSc in Data Science?'],
+] as const) {
+  test(`máster de la UOC: ${q}`, () => {
+    const r = ask(lang, q);
+    assert.equal(r.insufficient, false);
+    assert.match(r.answer.split('\n\n')[1], /Universitat Oberta de Catalunya \(UOC\)/);
+    assert.ok(r.sources.some((s) => /#(formacion|education)$|\/(trayectoria|background)\/$/.test(s.url)), JSON.stringify(r.sources));
+    assert.doesNotMatch(r.answer, /flota|fleet|curso de|course/i);
+  });
+}
+
+test('«estudio» como sustantivo sigue llevando al caso del fletán negro', () => {
+  const r = ask('es', '¿Qué estudio publicó sobre el fletán negro?');
+  assert.ok(r.sources.every((s) => /fletan-negro/.test(s.url)));
+});
+
 test('salario en inglés: sin información', () => {
   const r = ask('en', 'What was his salary at Tragsatec?');
   assert.equal(r.insufficient, true);

@@ -178,9 +178,10 @@ export function buildKnowledge(lang: Lang): Chunk[] {
     const x = m.text[lang];
     out.push({
       id: `bg-milestone-${m.id}`,
-      title: `${x.title} (${x.period})`,
+      // Lugar y periodo van en el título: el chat lo muestra delante de la frase elegida.
+      title: `${x.title} · ${x.place} (${x.period})`,
       url: bg,
-      text: `${kindLabels[lang][m.kind]}. ${x.place}. ${x.period}. ${x.points.join(' ')}${
+      text: `${kindLabels[lang][m.kind]}. ${x.points.join(' ')}${
         x.related ? ` ${b.timeline.relatedLabel}: ${x.related.map((r) => r.label).join(', ')}` : ''
       }`,
     });

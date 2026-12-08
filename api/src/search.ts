@@ -57,8 +57,19 @@ const TEXT = {
   },
 } as const;
 
-function contentTerms(text: string): string[] {
-  return [...new Set(normalize(text))].filter((t) => !QUESTION_WORDS.has(t));
+/**
+ * Preguntar qué o dónde estudió es preguntar por su formación. Sin tilde, «estudió» se confundiría con el
+ * sustantivo «estudio» (el estudio del fletán negro) y «cursó» con «curso», así que la forma verbal se sustituye
+ * por el tema antes de normalizar; el sustantivo sigue contando como tal.
+ */
+const STUDY_VERBS: Record<Lang, RegExp> = {
+  es: /(?<!\p{L})(estudió|estudiaba|cursó|cursaba)(?!\p{L})/giu,
+  en: /\b(studied|(?<=\b(?:did|does|do)\s+(?:\S+\s+){0,2})study)\b/giu,
+};
+const STUDY_TOPIC: Record<Lang, string> = { es: 'formación', en: 'education' };
+
+function contentTerms(text: string, lang: Lang): string[] {
+  return [...new Set(normalize(text.replace(STUDY_VERBS[lang], ` ${STUDY_TOPIC[lang]} `)))].filter((t) => !QUESTION_WORDS.has(t));
 }
 
 /** Divide un fragmento en frases o viñetas y quita marcas de lista. */
@@ -136,13 +147,13 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
   const none: SearchAnswer = { answer: TEXT[lang].none, sources: [], insufficient: true };
   const users = turns.filter((t) => t.role === 'user');
   const currentText = users.at(-1)?.content ?? '';
-  const raw = contentTerms(currentText);
+  const raw = contentTerms(currentText, lang);
   if (raw.some((t) => PRIVATE_TOPICS.has(t))) return none;
 
   const wantsProjects = raw.some((t) => PROJECT_WORDS.has(t));
   let current = raw.filter((t) => !PROJECT_WORDS.has(t));
   // Repregunta: la pregunta anterior aporta contexto para ordenar, pero la relevancia se mide con la actual.
-  let previous = users.length > 1 ? contentTerms(users.at(-2)!.content).filter((t) => !current.includes(t) && !PROJECT_WORDS.has(t)) : [];
+  let previous = users.length > 1 ? contentTerms(users.at(-2)!.content, lang).filter((t) => !current.includes(t) && !PROJECT_WORDS.has(t)) : [];
   // Si la pregunta actual no tiene tema propio («¿y eso cuándo?»), se usa la anterior.
   if (!current.length && previous.length) {
     current = previous;
@@ -160,7 +171,11 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
       // Las listas de trabajo relacionado citan otros artículos: pesan menos que el contenido del caso.
       // Lo mismo en Formación y cronología: una coincidencia que solo está en un enlace a proyecto no pesa como el proyecto.
       const plain = withoutLinks(h.chunk.id, h.chunk.text);
-      const onlyInLinks = plain !== h.chunk.text && !normalize(plain).includes(rarest);
+      const rarestIn = (s: string) => {
+        const words = new Set(normalize(s));
+        return words.has(rarest) || index.expand(rarest).some((v) => words.has(v));
+      };
+      const onlyInLinks = plain !== h.chunk.text && !rarestIn(`${h.chunk.title} ${plain}`);
       const factor =
         (/-related$/.test(h.chunk.id) || onlyInLinks ? 0.5 : 1) * (/-lead$/.test(h.chunk.id) ? 1.3 : 1) * (wantsProjects && isProject ? 1.5 : 1);
       return {
@@ -187,7 +202,8 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
     const s = (h.isProject && projectSummary(index, text, current)) || snippet(index, text, current, previous);
     if (seenSnippets.has(s)) continue;
     seenSnippets.add(s);
-    parts.push(h.isProject ? `• ${h.chunk.title}: ${s}` : `• ${s}`);
+    // Proyectos e hitos de la cronología llevan su título (en los hitos, con lugar y periodo) para que se sepa de qué hablan.
+    parts.push(h.isProject || h.chunk.id.startsWith('bg-milestone-') ? `• ${h.chunk.title}: ${s}` : `• ${s}`);
   }
   const seenUrls = new Set<string>();
   const sources = chosen
