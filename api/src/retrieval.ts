@@ -50,6 +50,7 @@ export class Index {
   private docs: { chunk: Chunk; tf: Map<string, number>; len: number }[] = [];
   private df = new Map<string, number>();
   private avgLen = 1;
+  private expansions = new Map<string, string[]>();
 
   constructor(chunks: Chunk[]) {
     for (const chunk of chunks) {
@@ -65,6 +66,54 @@ export class Index {
 
   get size(): number {
     return this.docs.length;
+  }
+
+  /** IDF de un término; los términos que no aparecen en la web reciben el máximo (pesan mucho y no coinciden). */
+  idf(term: string): number {
+    const N = this.docs.length;
+    const n = Math.max(0, ...this.expand(term).map((t) => this.df.get(t) ?? 0));
+    return Math.log(1 + (N - n + 0.5) / (n + 0.5));
+  }
+
+  /**
+   * Variantes del término presentes en la web: el propio término y, si tiene 5 letras o más, las palabras
+   * que comparten sus 6 primeras letras (investigó → investigación, Islandia → islandés).
+   */
+  expand(term: string): string[] {
+    const cached = this.expansions.get(term);
+    if (cached) return cached;
+    const out = new Set<string>();
+    if (this.df.has(term)) out.add(term);
+    if (term.length >= 5) {
+      const prefix = term.slice(0, 6);
+      for (const t of this.df.keys()) if (t.length >= 5 && t.startsWith(prefix)) out.add(t);
+    }
+    const list = [...out];
+    this.expansions.set(term, list);
+    return list;
+  }
+
+  /**
+   * Búsqueda ponderada con variantes: cada término de la consulta lleva un peso (la pregunta actual pesa más
+   * que la anterior en una repregunta). Devuelve, además de la puntuación, qué términos coinciden en cada fragmento.
+   */
+  searchWeighted(query: { term: string; weight: number }[], k = 8): (Hit & { matched: Set<string> })[] {
+    if (!query.length) return [];
+    const k1 = 1.4;
+    const b = 0.75;
+    const hits: (Hit & { matched: Set<string> })[] = [];
+    for (const d of this.docs) {
+      let score = 0;
+      const matched = new Set<string>();
+      for (const { term, weight } of query) {
+        const f = this.expand(term).reduce((a, t) => a + (d.tf.get(t) ?? 0), 0);
+        if (!f) continue;
+        matched.add(term);
+        score += weight * this.idf(term) * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * d.len) / this.avgLen)));
+      }
+      if (score > 0) hits.push({ chunk: d.chunk, score, matched });
+    }
+    return hits.sort((a, z) => z.score - a.score).slice(0, k);
   }
 
   search(query: string, k = 6): Hit[] {

@@ -7,8 +7,10 @@ test('ALLOWED_ORIGINS se normaliza al origen que envía el navegador', () => {
   assert.deepEqual(cfg.allowedOrigins, ['https://juliouq.github.io']);
 });
 
-test('anthropic sin clave queda sin configurar; test no necesita clave', () => {
+test('search es el proveedor por defecto y no necesita clave; anthropic sin clave queda sin configurar', () => {
   assert.equal(loadConfig({ CHAT_PROVIDER: 'anthropic' }).configured, false);
   assert.equal(loadConfig({ CHAT_PROVIDER: 'test' }).configured, true);
-  assert.equal(loadConfig({}).provider, 'none');
+  assert.equal(loadConfig({}).provider, 'search');
+  assert.equal(loadConfig({}).configured, true);
+  assert.equal(loadConfig({ CHAT_PROVIDER: 'none' }).configured, false);
 });

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export type ProviderName = 'anthropic' | 'test' | 'none';
+export type ProviderName = 'search' | 'anthropic' | 'test' | 'none';
 
 export interface Config {
   port: number;
@@ -42,7 +42,8 @@ function toOrigin(value: string): string {
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const raw = (env.CHAT_PROVIDER ?? '').trim().toLowerCase();
-  const provider: ProviderName = raw === 'anthropic' || raw === 'test' ? raw : 'none';
+  // Por defecto, búsqueda sin modelo: gratuita y sin claves. «anthropic» y «test» son opcionales; «none» desactiva el chat.
+  const provider: ProviderName = raw === 'anthropic' || raw === 'test' || raw === 'none' ? raw : 'search';
   const hasAnthropicCredential = Boolean(env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN);
   const effortRaw = (env.CHAT_EFFORT ?? 'low').trim();
   const effort = (['low', 'medium', 'high', 'xhigh', 'max'] as const).find((e) => e === effortRaw) ?? 'low';
@@ -72,6 +73,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     ratePerMinute: int('CHAT_RATE_PER_MINUTE', 6),
     ratePerDay: int('CHAT_RATE_PER_DAY', 60),
     trustProxy: env.TRUST_PROXY === '1',
-    configured: provider === 'test' || (provider === 'anthropic' && hasAnthropicCredential),
+    configured: provider === 'search' || provider === 'test' || (provider === 'anthropic' && hasAnthropicCredential),
   };
 }

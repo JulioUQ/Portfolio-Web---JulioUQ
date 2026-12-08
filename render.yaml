@@ -1,5 +1,6 @@
 # Blueprint de Render para la API del chat (Dashboard → New → Blueprint → este repositorio).
 # La web sigue en GitHub Pages; aquí solo se despliega la API, con el Dockerfile de la raíz.
+# Configuración gratuita: el chat responde con búsqueda en el contenido publicado, sin modelo ni claves.
 services:
   - type: web
     name: portfolio-chat-api
@@ -12,16 +13,7 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: CHAT_PROVIDER
-        value: anthropic
-      # Modelo verificado en la documentación de Anthropic (activo, retirada no antes de sept. 2027).
-      # Al arrancar, la API comprueba con /v1/models que la cuenta tiene acceso; si no, queda «unconfigured».
-      - key: CHAT_MODEL
-        value: claude-sonnet-5-5
-      - key: CHAT_EFFORT
-        value: low
-      # Secreto: se introduce en el panel de Render, nunca en Git.
-      - key: ANTHROPIC_API_KEY
-        sync: false
+        value: search
       # El navegador envía el origen sin ruta; la API normaliza el valor igualmente.
       - key: ALLOWED_ORIGINS
         value: https://juliouq.github.io

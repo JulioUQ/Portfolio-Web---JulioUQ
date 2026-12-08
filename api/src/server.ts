@@ -1,5 +1,6 @@
 /**
- * API del chat del portfolio.
+ * API del chat del portfolio. Por defecto (CHAT_PROVIDER=search) responde sin modelo, con fragmentos del
+ * contenido publicado: gratis y sin claves. El proveedor «anthropic» es opcional.
  *   GET  /api/health → { status: 'ok' | 'unconfigured', provider, model?, modelCheck?, reason?, detail? }
  *   POST /api/chat   → { answer, sources: [{ title, url }], insufficient }
  *
@@ -12,6 +13,7 @@ import { loadConfig } from './config.ts';
 import { loadIndexes, type Lang } from './retrieval.ts';
 import { checkModel, generate, RefusalError, type ChatTurn, type ModelCheck } from './provider.ts';
 import { RateLimiter } from './rate-limit.ts';
+import { searchAnswer } from './search.ts';
 
 const cfg = loadConfig();
 const indexes = loadIndexes(cfg.knowledgeDir);
@@ -31,7 +33,7 @@ const MODEL_REASONS = {
 
 function unconfiguredReason(): { reason: string; detail: string } | null {
   if (ready()) return null;
-  if (cfg.provider === 'none') return { reason: 'no_provider', detail: 'CHAT_PROVIDER no está definido en el servidor.' };
+  if (cfg.provider === 'none') return { reason: 'disabled', detail: 'El chat está desactivado en el servidor (CHAT_PROVIDER=none).' };
   if (!cfg.configured) return { reason: 'missing_credential', detail: 'Falta ANTHROPIC_API_KEY en el servidor.' };
   if (!modelCheck) return { reason: 'checking', detail: 'Comprobando el modelo.' };
   if (!modelCheck.ok) return { reason: modelCheck.reason, detail: MODEL_REASONS[modelCheck.reason] };
@@ -152,6 +154,10 @@ async function handleChat(req: IncomingMessage, res: ServerResponse): Promise<vo
     return;
   }
   const { lang, turns } = parseChat(await readBody(req));
+  if (cfg.provider === 'search') {
+    send(res, 200, searchAnswer(indexes[lang], lang, turns));
+    return;
+  }
   const userTurns = turns.filter((t) => t.role === 'user');
   // La pregunta actual pesa más; la anterior ayuda a entender las repreguntas («¿y en qué año?»).
   const query = [userTurns.at(-1)!.content, userTurns.at(-1)!.content, userTurns.at(-2)?.content ?? ''].join(' ');
@@ -199,7 +205,7 @@ const server = createServer(async (req, res) => {
       send(res, 200, {
         status: ready() ? 'ok' : 'unconfigured',
         provider: cfg.provider,
-        ...(cfg.configured ? { model: cfg.provider === 'test' ? 'test' : cfg.model } : {}),
+        ...(cfg.configured && cfg.provider !== 'search' ? { model: cfg.provider === 'test' ? 'test' : cfg.model } : {}),
         ...(modelCheck ? { modelCheck } : {}),
         ...(unconfiguredReason() ?? {}),
         chunks: { es: indexes.es.size, en: indexes.en.size },
@@ -226,6 +232,6 @@ await refreshModelCheck(true);
 
 server.listen(cfg.port, cfg.host, () => {
   console.log(
-    `[chat] API en http://${cfg.host}:${cfg.port} · proveedor: ${cfg.provider}${cfg.configured ? ` (${cfg.provider === 'test' ? 'modo de prueba' : cfg.model})` : ' (sin configurar)'} · fragmentos es/en: ${indexes.es.size}/${indexes.en.size}`,
+    `[chat] API en http://${cfg.host}:${cfg.port} · proveedor: ${cfg.provider}${cfg.provider === 'search' ? ' (búsqueda sin modelo)' : cfg.configured ? ` (${cfg.provider === 'test' ? 'modo de prueba' : cfg.model})` : ' (sin configurar)'} · fragmentos es/en: ${indexes.es.size}/${indexes.en.size}`,
   );
 });
