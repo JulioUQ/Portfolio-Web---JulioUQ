@@ -4,7 +4,7 @@ import { links } from './links';
 /**
  * Trayectoria y formación. Fuente: CV (referencia privada) y casos publicados.
  * Reglas: no se afirma el cargo exacto ni el alcance de coordinación en Tragsatec;
- * el máster de la UOC se mantiene sin fechas ni estado hasta confirmar cómo debe figurar.
+ * el máster de la UOC figura como 2025–2026, igual que en Formación.
  */
 
 export const milestoneKinds = ['field', 'research', 'data', 'education'] as const;
@@ -243,6 +243,37 @@ export const milestones: Milestone[] = [
         place: 'Grupo Atrium',
         period: 'Sep 2022 – May 2023',
         points: ['Specialised, non-university programme taken while working with fisheries data.'],
+      },
+    },
+  },
+  {
+    id: 'msc-data-science',
+    kind: 'education',
+    start: '2025-01',
+    end: '2026-12',
+    precision: 'year',
+    text: {
+      es: {
+        title: 'Máster Universitario en Ciencia de Datos',
+        place: 'Universitat Oberta de Catalunya (UOC)',
+        period: '2025–2026',
+        points: ['Máster universitario cursado mientras trabajaba con datos pesqueros. Sus proyectos académicos están publicados en esta web.'],
+        related: [
+          { label: 'Trabajo de Fin de Máster', route: 'home', hash: 'foco-tfm' },
+          { label: 'Flota pesquera', route: 'fleet' },
+          { label: 'Web scraping del registro', route: 'scraping' },
+        ],
+      },
+      en: {
+        title: 'MSc in Data Science',
+        place: 'Universitat Oberta de Catalunya (UOC)',
+        period: '2025–2026',
+        points: ['University master’s degree taken while working with fisheries data. Its academic projects are published on this site.'],
+        related: [
+          { label: 'Master’s thesis', route: 'home', hash: 'focus-thesis' },
+          { label: 'Fishing fleet', route: 'fleet' },
+          { label: 'Fleet register web scraping', route: 'scraping' },
+        ],
       },
     },
   },

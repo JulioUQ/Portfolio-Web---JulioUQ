@@ -76,8 +76,19 @@ function trim(s: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 }
 
-/** Formación: cada línea termina en «(centro, años): proyectos relacionados». Los enlaces no describen el título. */
+/**
+ * Formación y cronología enlazan proyectos relacionados: en Formación cada línea termina en «(centro, años): enlaces»
+ * y en la cronología el hito acaba en «Relacionado: enlaces». Esos enlaces no describen la titulación ni el hito.
+ */
 const EDUCATION_RELATED = /\):\s[^\n]*/g;
+const MILESTONE_RELATED = /\s(Relacionado|Related):\s[^\n]*$/;
+
+/** Texto del fragmento sin los enlaces a proyectos relacionados (solo Formación y cronología). */
+function withoutLinks(id: string, text: string): string {
+  if (id.startsWith('bg-edu-')) return text.replace(EDUCATION_RELATED, ')');
+  if (id.startsWith('bg-milestone-')) return text.replace(MILESTONE_RELATED, '');
+  return text;
+}
 
 /**
  * Pregunta sobre un proyecto como conjunto («¿De qué fue su TFM?»): si todo lo que coincide está en la
@@ -147,8 +158,9 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
     .map((h) => {
       const isProject = h.chunk.id.startsWith('project-');
       // Las listas de trabajo relacionado citan otros artículos: pesan menos que el contenido del caso.
-      // Lo mismo en Formación: una coincidencia que solo está en un enlace a proyecto no pesa como el proyecto.
-      const onlyInLinks = h.chunk.id.startsWith('bg-edu-') && !normalize(h.chunk.text.replace(EDUCATION_RELATED, ')')).includes(rarest);
+      // Lo mismo en Formación y cronología: una coincidencia que solo está en un enlace a proyecto no pesa como el proyecto.
+      const plain = withoutLinks(h.chunk.id, h.chunk.text);
+      const onlyInLinks = plain !== h.chunk.text && !normalize(plain).includes(rarest);
       const factor =
         (/-related$/.test(h.chunk.id) || onlyInLinks ? 0.5 : 1) * (/-lead$/.test(h.chunk.id) ? 1.3 : 1) * (wantsProjects && isProject ? 1.5 : 1);
       return {
@@ -171,7 +183,7 @@ export function searchAnswer(index: Index, lang: Lang, turns: ChatTurn[]): Searc
   const seenSnippets = new Set<string>();
   const parts: string[] = [];
   for (const h of chosen) {
-    const text = h.chunk.id.startsWith('bg-edu-') ? h.chunk.text.replace(EDUCATION_RELATED, ')') : h.chunk.text;
+    const text = withoutLinks(h.chunk.id, h.chunk.text);
     const s = (h.isProject && projectSummary(index, text, current)) || snippet(index, text, current, previous);
     if (seenSnippets.has(s)) continue;
     seenSnippets.add(s);
