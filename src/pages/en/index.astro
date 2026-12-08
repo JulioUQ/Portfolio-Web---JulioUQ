@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import BackgroundSummary from '../../components/BackgroundSummary.astro';
 import FeaturedFocus from '../../components/FeaturedFocus.astro';
 import ProjectExplorer from '../../components/ProjectExplorer.astro';
 import HomeSections from '../../components/HomeSections.astro';
@@ -12,6 +13,7 @@ const t = site[lang];
 
 <Base lang={lang} route="home" title={t.meta.title} description={t.meta.description}>
   <Hero lang={lang} />
+  <BackgroundSummary lang={lang} />
   <FeaturedFocus lang={lang} />
   <ProjectExplorer lang={lang} />
   <HomeSections lang={lang} />
