@@ -110,7 +110,8 @@ async function anthropicAnswer(cfg: Config, system: string, turns: ChatTurn[]): 
       return res.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
     } catch (err) {
       // Algunas cuentas (p. ej. el acceso de evaluación) no admiten esta beta: se sigue sin ella.
-      if (!(err instanceof Anthropic.BadRequestError)) throw err;
+      // Solo si el error habla de la beta o del respaldo; otros 400 (p. ej. saldo insuficiente) se propagan.
+      if (!(err instanceof Anthropic.BadRequestError) || !/fallback|beta/i.test(String(err.message))) throw err;
       fallbackSupported = false;
       console.warn('[chat] la API no admite el respaldo del servidor; se usa la llamada estándar');
     }
