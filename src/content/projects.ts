@@ -304,7 +304,7 @@ export const projects: Project[] = [
     links: { code: links.repoSurvival },
     text: {
       es: {
-        context: 'Trabajo de Fin de Máster · Repositorio público',
+        context: 'Trabajo de Fin de Máster (TFM) · Repositorio público',
         title: 'Supervivencia en cáncer de mama y pulmón',
         summary:
           'Kaplan-Meier, Cox-LASSO, Random Survival Forest y DeepSurv sobre cohortes públicas de cBioPortal, con validación externa entre cohortes independientes.',
@@ -316,7 +316,7 @@ export const projects: Project[] = [
         imageAlt: 'Gráficos de C-index e Integrated Brier Score de Kaplan-Meier, Cox-LASSO y Random Survival Forest.',
       },
       en: {
-        context: 'Master’s thesis · Public repository',
+        context: 'Master’s thesis (TFM) · Public repository',
         title: 'Survival analysis in breast and lung cancer',
         summary:
           'Kaplan-Meier, Cox-LASSO, Random Survival Forest and DeepSurv on public cBioPortal cohorts, with external validation across independent cohorts.',

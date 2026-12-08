@@ -28,7 +28,7 @@ export interface SiteContent {
     footer: string;
   };
   nav: { label: string; target: Target }[];
-  ids: { projects: string; background: string; education: string; publications: string; ask: string; contact: string };
+  ids: { focus: string; projects: string; background: string; education: string; publications: string; ask: string; contact: string };
   hero: {
     title: string;
     subtitle: string;
@@ -68,6 +68,7 @@ const es: SiteContent = {
     footer: 'Prototipo local · Contenido en revisión',
   },
   ids: {
+    focus: 'focos',
     projects: 'proyectos',
     education: 'formacion',
     background: 'trayectoria',
@@ -129,6 +130,10 @@ const es: SiteContent = {
             period: 'nov. 2022 – hoy',
             text: 'Tragsatec, con datos del Sistema de Información Pesquera Español (SIPE), responsable técnico del equipo desde 2023: procesos ETL, análisis, informes técnicos y mapas con Python, R, SQL y QGIS.',
           },
+          {
+            period: 'aprendizaje práctico',
+            text: 'Tres cursos web propios, de la estadística al deep learning, escritos y publicados como forma de aprender haciendo. <a href="#foco-ruta">Ver la ruta de aprendizaje</a>.',
+          },
         ],
       },
     ],
@@ -182,6 +187,7 @@ const en: SiteContent = {
     footer: 'Local prototype · Content under review',
   },
   ids: {
+    focus: 'focus',
     projects: 'projects',
     education: 'education',
     background: 'background',
@@ -242,6 +248,10 @@ const en: SiteContent = {
           {
             period: 'Nov 2022 – now',
             text: 'Tragsatec, working with data from the Spanish Fisheries Information System (SIPE), technical lead of the team since 2023: ETL processes, analysis, technical reports and maps with Python, R, SQL and QGIS.',
+          },
+          {
+            period: 'hands-on learning',
+            text: 'Three web courses of my own, from statistics to deep learning, written and published as a way of learning by doing. <a href="#focus-path">See the learning path</a>.',
           },
         ],
       },

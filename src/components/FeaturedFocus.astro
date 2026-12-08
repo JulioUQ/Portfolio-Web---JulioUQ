@@ -1,0 +1,773 @@
+---
+/**
+ * Tres focos destacados entre la cabecera y el catálogo: investigación publicada, TFM y ruta de
+ * cursos propios. Cada módulo indica qué tipo de trabajo es y enlaza a sus fuentes.
+ * Sin JavaScript todo se ve; con él, los módulos aparecen al entrar en pantalla salvo si el
+ * sistema pide reducir el movimiento.
+ */
+import { Image } from 'astro:assets';
+import { focus } from '../content/focus';
+import { site } from '../content/site';
+import type { Related } from '../content/background';
+import { routeFor, type Lang } from '../i18n/routes';
+import kmFigure from '../assets/figures/tfm-km-riesgo-metabric-tcga-rsf.png';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const f = focus[lang];
+const ui = site[lang].ui;
+const id = site[lang].ids.focus;
+const isExternal = (r: Related) => 'href' in r;
+const hrefOf = (r: Related) => ('href' in r ? r.href : `${routeFor(r.route, lang)}${r.hash ? `#${r.hash}` : ''}`);
+const h = f.halibut;
+const s = f.survival;
+const p = f.path;
+---
+
+<section id={id} class="section focus" aria-labelledby={`h-${id}`} data-focus>
+  <div class="wrap">
+    <h2 id={`h-${id}`}>{f.heading}</h2>
+    <p class="section-intro">{f.intro}</p>
+
+    <div class="focus-grid">
+      {/* 1 · Investigación aplicada */}
+      <article id={h.id} class="focus-card research" aria-labelledby={`${h.id}-title`} data-reveal-item>
+        <header>
+          <p class="category">{h.category}</p>
+          <h3 id={`${h.id}-title`}>{h.title}</h3>
+          <p class="type">{h.type}</p>
+        </header>
+
+        <figure class="focus-figure">
+          <a class="map-link" href={hrefOf(h.detail)} aria-label={h.map.link}>
+            <svg class="atlantic" viewBox="0 0 360 150" role="img" aria-labelledby={`${h.id}-map-desc`}>
+              <desc id={`${h.id}-map-desc`}>{h.visual.alt}</desc>
+              <g class="graticule" aria-hidden="true">
+                <path d="M0 50h360M0 100h360M72 0v150M144 0v150M216 0v150M288 0v150" />
+              </g>
+              <g class="land" aria-hidden="true">
+                <path d="M0 8c16 10 26 30 28 54 2 24-6 48 2 70l4 18H0z" />
+                <path d="M96 0h80c4 20-4 40-12 58-8 18-18 38-32 56-6 6-12 4-16-4-8-18-18-38-24-60-4-18-4-38 4-50z" />
+                <path d="M200 92c6-8 22-10 32-4 8 5 4 13-6 16-12 4-24 0-26-12z" />
+                <path d="M360 0v150h-14c-6-20-4-40-12-58-8-16-16-32-12-52 4-18 18-32 38-40z" />
+              </g>
+              <path class="connection" d="M232 96C258 86 284 76 306 66" aria-hidden="true" />
+              <g class="regions" aria-hidden="true">
+                <g class="pop pop-1">
+                  <circle cx="60" cy="78" r="12" />
+                  <text x="60" y="104">NWAS</text>
+                </g>
+                <g class="pop pop-2">
+                  <circle cx="160" cy="104" r="11" />
+                  <text x="160" y="129">EG</text>
+                </g>
+                <g class="pop pop-3">
+                  <circle cx="218" cy="100" r="11" />
+                  <text x="218" y="126">ICE</text>
+                  <circle cx="316" cy="62" r="11" />
+                  <text x="316" y="88">NEAS</text>
+                </g>
+              </g>
+            </svg>
+            <span class="map-cta" aria-hidden="true">{h.map.link} <span class="arrow">→</span></span>
+          </a>
+          <figcaption>
+            <ul class="legend" aria-label={h.map.populations}>
+              <li><span class="swatch pop-1" aria-hidden="true"></span>{h.map.regions.nwas}</li>
+              <li><span class="swatch pop-2" aria-hidden="true"></span>{h.map.regions.eg}</li>
+              <li><span class="swatch pop-3" aria-hidden="true"></span>{h.map.regions.ice} + {h.map.regions.neas}</li>
+            </ul>
+            <span class="caption">{h.visual.caption}</span>
+          </figcaption>
+        </figure>
+
+        <p class="summary">{h.summary}</p>
+        <dl class="facts">
+          {h.facts.map((x) => (
+            <div>
+              <dt>{x.label}</dt>
+              <dd>{x.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {h.result && (
+          <div class="result">
+            <p class="result-head">{h.result.heading} <span class="result-src">· {h.result.source}</span></p>
+            <p>{h.result.text}</p>
+          </div>
+        )}
+        <footer>
+          <p class="sources">
+            <span class="sources-label">{f.sourcesLabel}:</span>
+            {h.sources.map((r, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={hrefOf(r)} rel={isExternal(r) ? 'noopener' : undefined}>
+                  {r.label}{isExternal(r) && <span class="visually-hidden"> {ui.external}</span>}
+                </a>
+              </>
+            ))}
+          </p>
+          <a class="btn btn-primary" href={hrefOf(h.detail)}>{h.detail.label} <span aria-hidden="true">→</span></a>
+        </footer>
+      </article>
+
+      {/* 2 · Proyecto académico principal */}
+      <article id={s.id} class="focus-card thesis" aria-labelledby={`${s.id}-title`} data-reveal-item>
+        <header>
+          <p class="category">{s.category}</p>
+          <h3 id={`${s.id}-title`}>{s.title}</h3>
+          <p class="type">{s.type}</p>
+        </header>
+
+        <figure class="focus-figure">
+          <div class="km-frame">
+            <Image src={kmFigure} alt={s.visual.alt} widths={[360, 560, 892]} sizes="(max-width: 48rem) 92vw, 34rem" format="webp" quality={80} loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="caption">{s.visual.caption}</span>
+            {s.visual.source && (
+              <a class="credit" href={s.visual.source.href} rel="noopener">
+                {s.visual.source.label}<span class="visually-hidden"> {ui.external}</span>
+              </a>
+            )}
+          </figcaption>
+        </figure>
+
+        <p class="summary">{s.summary}</p>
+        <dl class="facts">
+          {s.facts.map((x) => (
+            <div>
+              <dt>{x.label}</dt>
+              <dd>{x.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {s.result && (
+          <div class="result">
+            <p class="result-head">{s.result.heading} <span class="result-src">· {s.result.source}</span></p>
+            <p>{s.result.text}</p>
+          </div>
+        )}
+        <footer>
+          <p class="sources">
+            <span class="sources-label">{f.sourcesLabel}:</span>
+            {s.sources.map((r, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={hrefOf(r)} rel={isExternal(r) ? 'noopener' : undefined}>
+                  {r.label}{isExternal(r) && <span class="visually-hidden"> {ui.external}</span>}
+                </a>
+              </>
+            ))}
+          </p>
+          <a class="btn btn-primary" href={hrefOf(s.detail)} rel="noopener">
+            {s.detail.label} <span aria-hidden="true">↗</span><span class="visually-hidden"> {ui.external}</span>
+          </a>
+        </footer>
+      </article>
+
+      {/* 3 · Ruta de aprendizaje */}
+      <article id={p.id} class="focus-card path" aria-labelledby={`${p.id}-title`} data-reveal-item>
+        <header>
+          <p class="category">{p.category}</p>
+          <h3 id={`${p.id}-title`}>{p.title}</h3>
+          <p class="type">{p.type}</p>
+        </header>
+        <p class="summary">{p.summary}</p>
+
+        <ol class="stages" aria-label={p.stagesLabel}>
+          {p.stages.map((st) => (
+            <li class="stage">
+              <span class="step mono" aria-hidden="true">{st.step}</span>
+              <div class="stage-body">
+                <h4>
+                  <span class="visually-hidden">{st.step}. </span>{st.title}
+                </h4>
+                <p class="course">{st.course}</p>
+                <dl>
+                  <dt>{p.learnLabel}</dt>
+                  <dd>{st.learn}</dd>
+                  <dt>{p.exercisesLabel}</dt>
+                  <dd>{st.exercises}</dd>
+                  <dt class="visually-hidden">{p.toolsLabel}</dt>
+                  <dd>
+                    <ul class="tags">
+                      {st.tools.map((tool) => (
+                        <li>{tool}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </dl>
+                <p class="stage-links">
+                  {st.links.map((r, i) => (
+                    <>
+                      {i > 0 && <span aria-hidden="true"> · </span>}
+                      <a href={hrefOf(r)} rel={isExternal(r) ? 'noopener' : undefined}>
+                        {r.label}{isExternal(r) && <span class="visually-hidden"> {st.course} {ui.external}</span>}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <footer>
+          <a class="btn btn-primary" href={hrefOf(p.detail)}>{p.detail.label} <span aria-hidden="true">→</span></a>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Aparición suave al entrar en pantalla. Sin IntersectionObserver o con movimiento reducido, no se oculta nada.
+  // Nada puede quedarse oculto: se muestra también lo que ya se ha alcanzado o pasado con un scroll rápido,
+  // lo que recibe el foco del teclado y todo antes de imprimir.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-focus]').forEach((root) => {
+    if (reduce.matches || !('IntersectionObserver' in window)) return;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-reveal-item]')];
+    const show = (el: HTMLElement) => {
+      if (el.dataset.reveal !== 'pending') return;
+      el.dataset.reveal = 'shown';
+      io.unobserve(el);
+    };
+    const showAll = () => items.forEach(show);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && show(e.target as HTMLElement)),
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+    );
+    for (const el of items) {
+      // Lo que ya está en pantalla al cargar no se anima.
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) continue;
+      el.dataset.reveal = 'pending';
+      io.observe(el);
+    }
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        items.forEach((el) => el.getBoundingClientRect().top < innerHeight && show(el));
+        if (items.every((el) => el.dataset.reveal !== 'pending')) removeEventListener('scroll', onScroll);
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    root.addEventListener('focusin', (e) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('[data-reveal-item]');
+      if (card) show(card);
+    });
+    addEventListener('beforeprint', showAll);
+    // Si el usuario activa el movimiento reducido después, se muestra todo.
+    reduce.addEventListener('change', showAll);
+  });
+</script>
+
+<style>
+  .focus {
+    border-top: 0;
+    padding-top: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .focus-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .focus-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .focus-card.path {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .focus-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--sea);
+    border-radius: var(--radius);
+  }
+
+  .focus-card.thesis {
+    border-top-color: var(--accent);
+  }
+
+  .focus-card.path {
+    border-top-color: var(--navy-line);
+  }
+
+  .focus-card header > * {
+    margin: 0;
+  }
+
+  .category {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .focus-card h3 {
+    margin-top: 0.3rem;
+    font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  }
+
+  .type {
+    display: inline-block;
+    margin-top: 0.45rem !important;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+
+  .summary {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  /* Figuras */
+  .focus-figure {
+    margin: 0;
+  }
+
+  .focus-figure figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .caption {
+    display: block;
+  }
+
+  .credit {
+    display: inline-block;
+    margin-top: 0.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  .map-link {
+    display: block;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .atlantic {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 360 / 150;
+  }
+
+  .graticule path {
+    fill: none;
+    stroke: var(--navy-line);
+    stroke-width: 0.6;
+    stroke-dasharray: 2 4;
+  }
+
+  .land path {
+    fill: var(--navy-2);
+    stroke: var(--navy-line);
+    stroke-width: 1;
+  }
+
+  .connection {
+    fill: none;
+    stroke: var(--sea-soft);
+    stroke-width: 2.5;
+    stroke-dasharray: 5 5;
+    stroke-linecap: round;
+  }
+
+  .regions circle {
+    stroke: var(--navy);
+    stroke-width: 2;
+  }
+
+  .regions text {
+    fill: var(--on-navy);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-anchor: middle;
+  }
+
+  .pop-1 circle,
+  .swatch.pop-1 {
+    fill: var(--focus);
+    background: var(--focus);
+  }
+
+  .pop-2 circle,
+  .swatch.pop-2 {
+    fill: #9fb6c1;
+    background: #9fb6c1;
+  }
+
+  .pop-3 circle,
+  .swatch.pop-3 {
+    fill: var(--sea-soft);
+    background: var(--sea-soft);
+  }
+
+  .map-cta {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.45rem;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--on-navy);
+    background: rgb(11 31 42 / 0.78);
+    border-radius: 4px;
+  }
+
+  /* En pantallas estrechas el rótulo taparía el mapa: el enlace conserva su nombre accesible y el botón de detalle. */
+  @media (max-width: 30rem) {
+    .map-cta {
+      display: none;
+    }
+  }
+
+  .map-link:hover .map-cta,
+  .map-link:focus-visible .map-cta {
+    text-decoration: underline;
+  }
+
+  .map-link:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin: 0 0 0.25rem;
+    padding: 0;
+    list-style: none;
+    color: var(--ink);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--navy-line);
+    flex: none;
+  }
+
+  .km-frame {
+    padding: 0.35rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  /* Misma altura aproximada que el mapa: la figura entera, sin recortar ejes ni leyenda. */
+  .km-frame :global(img) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 14.5rem;
+    margin-inline: auto;
+  }
+
+  /* Datos y resultado */
+  .facts {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    padding-top: 0.12rem;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  @media (max-width: 30rem) {
+    .facts div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  .result {
+    padding: 0.55rem 0.85rem;
+    line-height: 1.5;
+    background: var(--paper);
+    border-left: 3px solid var(--sea);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.9rem;
+  }
+
+  .thesis .result {
+    border-left-color: var(--accent);
+  }
+
+  .result p {
+    margin: 0;
+  }
+
+  .result-head {
+    font-weight: 600;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .result-src {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .focus-card footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .sources {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  .sources-label {
+    color: var(--muted);
+    margin-right: 0.3rem;
+  }
+
+  /* Ruta en tres etapas: línea de progreso horizontal en escritorio y vertical en móvil. */
+  .stages {
+    --dot: 2.1rem;
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stages::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--dot) / 2 - 1px);
+    top: calc(var(--dot) / 2);
+    bottom: calc(var(--dot) / 2);
+    width: 2px;
+    background: linear-gradient(var(--sea), var(--accent), var(--navy-line));
+    transform-origin: top;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--dot) minmax(0, 1fr);
+    gap: 0.85rem;
+    align-content: start;
+    align-items: start;
+  }
+
+  .step {
+    display: grid;
+    place-items: center;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--on-navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--card);
+  }
+
+  .stage:nth-child(1) .step {
+    background: var(--sea);
+  }
+
+  .stage:nth-child(2) .step {
+    background: var(--accent-ink);
+  }
+
+  .stage h4 {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+
+  .course {
+    margin: 0.1rem 0 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .stage dl {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .stage dt {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  .stage dd {
+    margin: 0.1rem 0 0;
+  }
+
+  .stage .tags {
+    margin-top: 0.55rem;
+  }
+
+  .stage-links {
+    margin: 0.55rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 56rem) {
+    .stages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stages::before {
+      left: calc(var(--dot) / 2);
+      right: calc((100% - 3rem) / 3 - var(--dot) / 2);
+      top: calc(var(--dot) / 2 - 1px);
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--sea), var(--accent), var(--navy-line));
+      transform-origin: left;
+    }
+
+    .stage {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+
+  /* Animaciones: solo si el sistema no pide reducir el movimiento. */
+  @media (prefers-reduced-motion: no-preference) {
+    .focus-card {
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+    }
+
+    .focus-card[data-reveal='pending'] {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+
+    .focus-card.path[data-reveal='pending'] .stages::before {
+      transform: scale(0);
+    }
+
+    .stages::before {
+      transition: transform 0.9s ease 0.25s;
+    }
+
+    .focus-card.path[data-reveal='pending'] .step {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+
+    .step {
+      transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
+    }
+
+    .stage:nth-child(2) .step {
+      transition-delay: 0.45s;
+    }
+
+    .stage:nth-child(3) .step {
+      transition-delay: 0.8s;
+    }
+
+    /* La conexión Islandia–talud noruego solo se mueve mientras se señala el mapa. */
+    .map-link:hover .connection,
+    .map-link:focus-visible .connection {
+      animation: drift 1.2s linear infinite;
+    }
+
+    .map-link:hover .regions circle,
+    .map-link:focus-visible .regions circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(1.12);
+    }
+
+    .regions circle {
+      transition: transform 0.25s ease;
+    }
+  }
+
+  @keyframes drift {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+</style>

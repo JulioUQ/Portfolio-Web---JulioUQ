@@ -17,6 +17,10 @@ export const links = {
   docsPlatform: 'https://github.com/JulioUQ/plataforma-analitica-local/blob/main/GUIA_OPERATIVA.md',
   sitePlatform: 'https://juliouq.github.io/plataforma-analitica-local/',
   repoSurvival: 'https://github.com/JulioUQ/investigacion-supervivencia-cancer#readme',
+  memoriaSurvival:
+    'https://github.com/JulioUQ/investigacion-supervivencia-cancer/blob/main/Modulo%204%20-%20Redacci%C3%B3n%20de%20la%20documentacion%20del%20TFM/TFM_MemoriaFinal_UBEDAQUESADA_JULIO.pdf',
+  figureSurvivalKm:
+    'https://github.com/JulioUQ/investigacion-supervivencia-cancer/blob/main/Modulo%203%20-%20Dise%C3%B1o%20e%20implementacion%20del%20trabajo/images/ExternalValidation/km_risk_metabric_to_tcga_rsf.png',
   repoAws: 'https://github.com/JulioUQ/cloud-aws#readme',
   repoMlCourse: 'https://github.com/JulioUQ/curso-aprendizaje-automatico#readme',
   siteMlCourse: 'https://juliouq.github.io/curso-aprendizaje-automatico/',

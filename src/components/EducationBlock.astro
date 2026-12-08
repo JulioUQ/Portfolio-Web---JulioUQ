@@ -18,7 +18,6 @@ const hrefOf = (r: Related) => ('href' in r ? r.href : `${routeFor(r.route, lang
 const groups: { key: string; heading: string; intro?: string; items: EducationItem[] }[] = [
   { key: 'degrees', ...e.degrees },
   { key: 'programs', ...e.programs },
-  { key: 'path', ...e.path },
   { key: 'certs', ...e.certifications },
 ];
 const scale = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
@@ -149,10 +148,6 @@ const filled = (l: LanguageItem) => (l.level === 'native' ? 6 : scale.indexOf(l.
 
   .edu-group.programs {
     border-top-color: var(--accent);
-  }
-
-  .edu-group.path {
-    border-top-color: var(--sea-soft);
   }
 
   .edu-group.certs {

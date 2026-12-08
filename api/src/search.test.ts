@@ -36,6 +36,28 @@ test('repregunta sobre Islandia usa el contexto del fletán negro', () => {
   assert.ok(r.sources.every((s) => /fletan-negro/.test(s.url)));
 });
 
+// La abreviatura «TFM» y «master’s thesis» deben llevar al proyecto de supervivencia.
+const SURVIVAL = /investigacion-supervivencia-cancer/;
+for (const [lang, q] of [
+  ['es', '¿Qué hizo Julio en su TFM?'],
+  ['es', '¿Sobre qué fue su TFM?'],
+  ['en', 'What did Julio do in his master’s thesis?'],
+  ['en', 'What was Julio’s TFM about?'],
+] as const) {
+  test(`TFM: ${q}`, () => {
+    const r = ask(lang, q);
+    assert.equal(r.insufficient, false);
+    assert.ok(r.sources.some((s) => SURVIVAL.test(s.url)), JSON.stringify(r.sources));
+    assert.match(r.answer, /supervivencia|survival/i);
+  });
+}
+
+test('salario en inglés: sin información', () => {
+  const r = ask('en', 'What was his salary at Tragsatec?');
+  assert.equal(r.insufficient, true);
+  assert.deepEqual(r.sources, []);
+});
+
 test('proyectos de ingeniería de datos: lista de tarjetas', () => {
   const r = ask('es', '¿Qué proyectos de ingeniería de datos tiene?');
   assert.equal(r.insufficient, false);

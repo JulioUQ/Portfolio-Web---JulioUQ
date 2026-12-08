@@ -11,6 +11,7 @@ import { cases } from '../content/cases';
 import type { Block, CaseContent } from '../content/cases/types';
 import { backgroundPage, milestones, kindLabels } from '../content/background';
 import { fleetChart } from '../content/fleet-chart';
+import { focus } from '../content/focus';
 
 export interface Chunk {
   id: string;
@@ -78,6 +79,19 @@ export function buildKnowledge(lang: Lang): Chunk[] {
     text: [
       t.background.intro,
       ...t.background.areas.map((a) => `${a.title}: ${a.items.map((i) => `${i.period} ${stripHtml(i.text)}`).join(' ')}`),
+    ].join('\n'),
+  });
+  // Ruta de aprendizaje de la portada (los cursos ya no figuran en Formación). Los otros dos focos
+  // resumen el caso del fletán negro y el TFM, que ya están en el catálogo y en los casos.
+  const f = focus[lang];
+  out.push({
+    id: `focus-${f.path.id}`,
+    title: `${f.heading} · ${f.path.category}`,
+    url: `${home}#${f.path.id}`,
+    text: [
+      `${f.path.category}. ${f.path.type}.`,
+      f.path.summary,
+      ...f.path.stages.map((st) => `${st.step}. ${st.title} (${st.course}). ${f.path.learnLabel}: ${st.learn} ${f.path.exercisesLabel}: ${st.exercises} ${f.path.toolsLabel}: ${st.tools.join(', ')}.`),
     ].join('\n'),
   });
   out.push({
@@ -172,7 +186,7 @@ export function buildKnowledge(lang: Lang): Chunk[] {
     });
   }
   const e = b.education;
-  for (const g of [e.degrees, e.programs, e.path, e.certifications]) {
+  for (const g of [e.degrees, e.programs, e.certifications]) {
     out.push({
       id: `bg-edu-${g.heading}`,
       title: `${e.heading} · ${g.heading}`,
