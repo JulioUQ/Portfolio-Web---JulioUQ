@@ -67,6 +67,7 @@ export function parseAnswer(text: string, nHits: number): Answer {
 }
 
 let client: Anthropic | null = null;
+let fallbackSupported = true;
 
 export type ModelCheck =
   | { ok: true; model: string; displayName: string }
@@ -97,15 +98,22 @@ async function anthropicAnswer(cfg: Config, system: string, turns: ChatTurn[]): 
     output_config: { effort: cfg.effort },
   };
 
-  if (FALLBACK_MODELS.has(cfg.model)) {
+  if (FALLBACK_MODELS.has(cfg.model) && fallbackSupported) {
     // Si el modelo rechaza la petición, la API la repite en un modelo de respaldo dentro de la misma llamada.
-    const res = await client.beta.messages.create({
-      ...base,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-    });
-    if (res.stop_reason === 'refusal') throw new RefusalError();
-    return res.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
+    try {
+      const res = await client.beta.messages.create({
+        ...base,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+      });
+      if (res.stop_reason === 'refusal') throw new RefusalError();
+      return res.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
+    } catch (err) {
+      // Algunas cuentas (p. ej. el acceso de evaluación) no admiten esta beta: se sigue sin ella.
+      if (!(err instanceof Anthropic.BadRequestError)) throw err;
+      fallbackSupported = false;
+      console.warn('[chat] la API no admite el respaldo del servidor; se usa la llamada estándar');
+    }
   }
 
   const res = await client.messages.create(base);

@@ -175,6 +175,11 @@ async function handleChat(req: IncomingMessage, res: ServerResponse): Promise<vo
       send(res, 200, { answer: MESSAGES[lang].refusal, sources: [], insufficient: true });
       return;
     }
+    if (err instanceof Anthropic.APIError) {
+      // Solo estado, tipo y mensaje del proveedor (describen parámetros, no la conversación); nunca la clave.
+      const type = (err.error as { error?: { type?: string } } | undefined)?.error?.type ?? 'unknown';
+      console.error(`[chat] error del proveedor: ${err.status ?? 'sin estado'} ${type} ${String(err.message).slice(0, 200)}`);
+    }
     if (err instanceof Anthropic.RateLimitError) throw new HttpError(503, 'provider_busy');
     if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) throw new HttpError(503, 'unconfigured');
     if (err instanceof Anthropic.APIError) throw new HttpError(502, 'provider_error');
